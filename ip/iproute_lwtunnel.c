@@ -1434,7 +1434,7 @@ static int seg6local_parse_flavors(struct rtattr *rta, size_t len,
 
 	if (flavors & (1 << SEG6_LOCAL_FLV_OP_NEXT_CSID)) {
 		NEXT_ARG_FWD();
-		if (strcmp(*argv, "lblen") == 0){
+		if (argc > 0 && strcmp(*argv, "lblen") == 0) {
 			NEXT_ARG();
 			if (lbl_ok++)
 				duparg2("lblen", *argv);
@@ -1444,7 +1444,7 @@ static int seg6local_parse_flavors(struct rtattr *rta, size_t len,
 			NEXT_ARG_FWD();
 		}
 
-		if (strcmp(*argv, "nflen") == 0){
+		if (argc > 0 && strcmp(*argv, "nflen") == 0) {
 			NEXT_ARG();
 			if (nfl_ok++)
 				duparg2("nflen", *argv);
