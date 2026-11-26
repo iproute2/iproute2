@@ -375,7 +375,7 @@ static int vni_show(int argc, char **argv)
 
 	ret = rtnl_dump_filter(&rth, print_vnifilter_rtm, NULL);
 	if (ret < 0) {
-		fprintf(stderr, "Dump ternminated\n");
+		fprintf(stderr, "Dump terminated\n");
 		exit(1);
 	}
 
