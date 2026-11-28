@@ -373,7 +373,7 @@ int rtnl_from_file(FILE *, rtnl_listen_filter_t handler,
 #define NLMSG_TSTAMP	15
 
 #define rtattr_for_each_nested(attr, nest) \
-	for ((attr) = (void *)RTA_DATA(nest); \
+	for ((attr) = RTA_DATA(nest); \
 	     RTA_OK(attr, RTA_PAYLOAD(nest) - ((char *)(attr) - (char *)RTA_DATA((nest)))); \
 	     (attr) = RTA_TAIL((attr)))
 
