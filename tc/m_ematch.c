@@ -403,7 +403,7 @@ static int print_ematch_seq(FILE *fd, struct rtattr **tb, int start,
 			return -1;
 
 		dlen = RTA_PAYLOAD(tb[i]) - sizeof(*hdr);
-		data = (void *) RTA_DATA(tb[i]) + sizeof(*hdr);
+		data = RTA_DATA(tb[i]) + sizeof(*hdr);
 
 		if (dlen < 0)
 			return -1;
