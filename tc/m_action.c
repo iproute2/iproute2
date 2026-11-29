@@ -791,10 +791,12 @@ static int tc_act_list_or_flush(int *argc_p, char ***argv_p, int event)
 	a = get_action_kind(k);
 	if (a == NULL) {
 		fprintf(stderr, "bad action %s\n", k);
+		ret = -1;
 		goto bad_val;
 	}
 	if (strcmp(a->id, k) != 0) {
 		fprintf(stderr, "bad action %s\n", k);
+		ret = -1;
 		goto bad_val;
 	}
 	strncpy(k, *argv, sizeof(k) - 1);
