@@ -690,6 +690,7 @@ static int tc_filter_list(int cmd, int argc, char **argv)
 			filter_chain_index = chain_index;
 		} else if (matches(*argv, "help") == 0) {
 			usage();
+			return 0;
 		} else {
 			fprintf(stderr,
 				" What is \"%s\"? Try \"tc filter help\"\n",
