@@ -132,6 +132,7 @@ static int tc_qdisc_modify(int cmd, unsigned int flags, int argc, char **argv)
 				invarg("invalid egress block index value", *argv);
 		} else if (matches(*argv, "help") == 0) {
 			usage();
+			return 0;
 		} else {
 			strncpy(k, *argv, sizeof(k)-1);
 
@@ -398,6 +399,7 @@ static int tc_qdisc_list(int argc, char **argv)
 			filter_handle = handle;
 		} else if (matches(*argv, "help") == 0) {
 			usage();
+			return 0;
 		} else if (strcmp(*argv, "invisible") == 0) {
 			dump_invisible = true;
 		} else {
