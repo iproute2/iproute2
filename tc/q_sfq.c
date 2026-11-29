@@ -119,7 +119,7 @@ static int sfq_parse_opt(const struct qdisc_util *qu, int argc, char **argv, str
 			red++;
 		} else if (strcmp(*argv, "avpkt") == 0) {
 			NEXT_ARG();
-			if (get_size(&avpkt, *argv)) {
+			if (get_size(&avpkt, *argv) || !avpkt) {
 				fprintf(stderr, "Illegal \"avpkt\"\n");
 				return -1;
 			}
