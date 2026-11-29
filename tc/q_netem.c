@@ -407,6 +407,7 @@ random_loss_model:
 			}
 			if (NEXT_IS_NUMBER()) {
 				NEXT_ARG();
+				++present[TCA_NETEM_CORR];
 				if (get_percent(&cor.dup_corr, *argv)) {
 					explain1("duplicate");
 					return -1;
