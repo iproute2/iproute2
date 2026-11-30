@@ -1566,10 +1566,9 @@ int do_xfrm(int argc, char **argv)
 		return do_xfrm_policy(argc-1, argv+1);
 	else if (matches(*argv, "monitor") == 0)
 		return do_xfrm_monitor(argc-1, argv+1);
-	else if (matches(*argv, "help") == 0) {
+	else if (matches(*argv, "help") == 0)
 		usage();
-		fprintf(stderr, "xfrm Object \"%s\" is unknown.\n", *argv);
-		exit(-1);
-	}
-	usage();
+
+	fprintf(stderr, "Object \"%s\" is unknown, try \"ip xfrm help\".\n", *argv);
+	exit(-1);
 }
