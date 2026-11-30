@@ -734,6 +734,7 @@ static int xfrm_policy_keep(struct nlmsghdr *n, void *arg)
 	__u8 ptype = XFRM_POLICY_TYPE_MAIN;
 	struct nlmsghdr *new_n;
 	struct xfrm_userpolicy_id *xpid;
+	int avail;
 
 	if (n->nlmsg_type != XFRM_MSG_NEWPOLICY) {
 		fprintf(stderr, "Not a policy: %08x %08x %08x\n",
@@ -767,7 +768,10 @@ static int xfrm_policy_keep(struct nlmsghdr *n, void *arg)
 	if (xpinfo->dir >= XFRM_POLICY_MAX)
 		return 0;
 
-	if (xb->offset + NLMSG_LENGTH(sizeof(*xpid)) > xb->size)
+	/* make sure there is space left in the buffer for whole message */
+	avail = xb->size - xb->offset;
+	if (NLMSG_LENGTH(sizeof(*xpid)) + RTA_SPACE(sizeof(struct xfrm_mark)) +
+	    RTA_SPACE(sizeof(__u32)) > avail)
 		return 0;
 
 	new_n = (struct nlmsghdr *)(xb->buf + xb->offset);
@@ -782,7 +786,7 @@ static int xfrm_policy_keep(struct nlmsghdr *n, void *arg)
 	xpid->index = xpinfo->index;
 
 	if (tb[XFRMA_MARK]) {
-		int r = addattr_l(new_n, xb->size, XFRMA_MARK,
+		int r = addattr_l(new_n, avail, XFRMA_MARK,
 				  RTA_DATA(tb[XFRMA_MARK]), RTA_PAYLOAD(tb[XFRMA_MARK]));
 		if (r < 0) {
 			fprintf(stderr, "%s: XFRMA_MARK failed\n", __func__);
@@ -791,8 +795,11 @@ static int xfrm_policy_keep(struct nlmsghdr *n, void *arg)
 	}
 
 	if (tb[XFRMA_IF_ID]) {
-		addattr32(new_n, xb->size, XFRMA_IF_ID,
-			  rta_getattr_u32(tb[XFRMA_IF_ID]));
+		if (addattr32(new_n, avail, XFRMA_IF_ID,
+			      rta_getattr_u32(tb[XFRMA_IF_ID]))) {
+			fprintf(stderr, "%s: XFRMA_IF_ID failed\n", __func__);
+			exit(1);
+		}
 	}
 
 	xb->offset += new_n->nlmsg_len;
