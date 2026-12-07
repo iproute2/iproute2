@@ -282,6 +282,7 @@ static void graph_cls_show(FILE *fp, char *buf, struct hlist_head *root_list,
 		buf[0] = '\0';
 
 		graph_cls_show(fp, buf, &children, level + 1);
+		cls->right_node = NULL;
 		if (!cls->hlist.next) {
 			graph_indent(buf, cls, 0, 0);
 			strcat(buf, "\n");
