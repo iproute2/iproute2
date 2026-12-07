@@ -290,6 +290,7 @@ static void graph_cls_show(FILE *fp, char *buf, struct hlist_head *root_list,
 
 		fprintf(fp, "%s", buf);
 		buf[0] = '\0';
+		hlist_del(n);
 		free(cls);
 	}
 }
