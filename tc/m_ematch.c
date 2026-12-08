@@ -182,7 +182,7 @@ static int em_parse_call(struct nlmsghdr *n, struct tcf_ematch_hdr *hdr,
 
 		for (args = t->args; args; args = bstr_next(args))
 			argc++;
-		argv = calloc(argc, sizeof(char *));
+		argv = calloc(argc + 1, sizeof(char *));
 		if (!argv)
 			return -1;
 		for (args = t->args; args; args = bstr_next(args))
