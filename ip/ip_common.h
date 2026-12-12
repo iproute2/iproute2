@@ -6,6 +6,7 @@
 #include <linux/mpls.h>
 
 #include "json_print.h"
+#include "libnetlink.h"
 
 struct link_filter {
 	int ifindex;
@@ -218,6 +219,12 @@ int ipstats_stat_desc_show_xstats(struct ipstats_stat_show_attrs *attrs,
 #ifndef LABEL_MAX_MASK
 #define     LABEL_MAX_MASK          0xFFFFFU
 #endif
+
+/* Batch buffer for neighbour, address and tcp_metrics messages */
+#define FLUSH_BUF_SIZE		(4096 - 512)
+
+/* Larger flush buffer for routes */
+#define ROUTE_FLUSH_BUF_SIZE	(2 * SND_BUF_SIZE - 512)
 
 void print_rt_flags(FILE *fp, unsigned int flags);
 void print_rta_ifidx(FILE *fp, __u32 ifidx, const char *prefix);

@@ -369,6 +369,12 @@ int print_neigh(struct nlmsghdr *n, void *arg)
 	if (filter.flushb) {
 		struct nlmsghdr *fn;
 
+		if (n->nlmsg_len > filter.flushe) {
+			fprintf(stderr, "Neighbour message of %u bytes is too big to delete\n",
+				n->nlmsg_len);
+			return -1;
+		}
+
 		if (NLMSG_ALIGN(filter.flushp) + n->nlmsg_len > filter.flushe) {
 			if (flush_update())
 				return -1;
@@ -604,7 +610,7 @@ static int do_show_or_flush(int argc, char **argv, int flush)
 
 	if (flush) {
 		int round = 0;
-		char flushb[4096-512];
+		char flushb[FLUSH_BUF_SIZE];
 
 		filter.flushb = flushb;
 		filter.flushp = 0;

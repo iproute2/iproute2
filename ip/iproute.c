@@ -803,6 +803,13 @@ int print_route(struct nlmsghdr *n, void *arg)
 	if (filter.flushb) {
 		struct nlmsghdr *fn;
 
+		/* Buffer holds the largest message the kernel can send */
+		if (n->nlmsg_len > filter.flushe) {
+			fprintf(stderr, "Route message of %u bytes is too big to delete\n",
+				n->nlmsg_len);
+			return -1;
+		}
+
 		if (NLMSG_ALIGN(filter.flushp) + n->nlmsg_len > filter.flushe) {
 			ret = flush_update();
 			if (ret < 0)
@@ -1742,7 +1749,7 @@ static int iproute_dump_filter(struct nlmsghdr *nlh, int reqlen)
 static int iproute_flush(int family, rtnl_filter_t filter_fn)
 {
 	time_t start = time(0);
-	char flushb[4096-512];
+	char flushb[ROUTE_FLUSH_BUF_SIZE];
 	int round = 0;
 	int ret;
 
