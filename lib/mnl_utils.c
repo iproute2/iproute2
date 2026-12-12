@@ -165,6 +165,10 @@ int mnlu_socket_recv_run(struct mnl_socket *nl, unsigned int seq, void *buf, siz
 				  ARRAY_SIZE(mnlu_cb_array));
 	} while (err > 0);
 
+	/* Callers report failure as -errno, but a callback may not have set it */
+	if (err < 0 && !errno)
+		errno = EPROTO;
+
 	return err;
 }
 

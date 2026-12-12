@@ -1073,7 +1073,7 @@ static int vdpa_init(struct vdpa *vdpa)
 				   VDPA_GENL_VERSION);
 	if (err) {
 		fprintf(stderr, "Failed to connect to vdpa Netlink\n");
-		return -errno;
+		return err;
 	}
 	new_json_obj_plain(vdpa->json_output);
 	return 0;

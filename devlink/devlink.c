@@ -10698,7 +10698,7 @@ static int dl_init(struct dl *dl)
 				   DEVLINK_GENL_VERSION);
 	if (err) {
 		pr_err("Failed to connect to devlink Netlink\n");
-		return -errno;
+		return err;
 	}
 
 	ifname_map_init(dl);
