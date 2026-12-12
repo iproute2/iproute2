@@ -194,7 +194,7 @@ int rtnl_open_byproto(struct rtnl_handle *rth, unsigned int subscriptions,
 {
 	const struct sockaddr_nl kernel_addr = { .nl_family = AF_NETLINK };
 	socklen_t addr_len;
-	int sndbuf = 32768;
+	int sndbuf = SND_BUF_SIZE;
 	int one = 1;
 
 	memset(rth, 0, sizeof(*rth));

@@ -452,7 +452,7 @@ static int tcpm_do_cmd(int cmd, int argc, char **argv)
 	f.cmd = cmd;
 	if (cmd & CMD_FLUSH) {
 		int round = 0;
-		char flushb[4096-512];
+		char flushb[FLUSH_BUF_SIZE];
 
 		f.flushb = flushb;
 		f.flushp = 0;

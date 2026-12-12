@@ -44,6 +44,11 @@ struct ipstats_req {
 	char buf[128];
 };
 
+/* Send buffer requested on every netlink socket; the kernel doubles it,
+ * so a single message larger than 2 * SND_BUF_SIZE can never be sent.
+ */
+#define SND_BUF_SIZE	(32 * 1024)
+
 extern int rcvbuf;
 
 int rtnl_open(struct rtnl_handle *rth, unsigned int subscriptions)
