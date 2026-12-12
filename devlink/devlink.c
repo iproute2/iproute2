@@ -5816,6 +5816,9 @@ parse_rate_tc_bw(struct nlattr *nla_tc_bw, uint8_t *tc_index, uint32_t *tc_bw)
 		return MNL_CB_ERROR;
 
 	*tc_index = mnl_attr_get_u8(tb_tc_bw[DEVLINK_RATE_TC_ATTR_INDEX]);
+	if (*tc_index >= DEVLINK_RATE_TCS_MAX)
+		return MNL_CB_ERROR;
+
 	*tc_bw = mnl_attr_get_u32(tb_tc_bw[DEVLINK_RATE_TC_ATTR_BW]);
 
 	return MNL_CB_OK;
