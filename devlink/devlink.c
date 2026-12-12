@@ -4620,6 +4620,8 @@ static int cmd_dev_flash_status_cb(const struct nlmsghdr *nlh, void *data)
 		pr_out("\n");
 		free(ctx->last_msg);
 		free(ctx->last_component);
+		ctx->last_msg = NULL;
+		ctx->last_component = NULL;
 		ctx->received_end = 1;
 		return MNL_CB_STOP;
 	}
