@@ -282,6 +282,7 @@ static int get_sci_portaddr(struct sci *sci, int *argcp, char ***argvp,
 	char **argv = *argvp;
 	int ret;
 	bool p = false, a = false, s = false;
+	char *addr = NULL;
 
 	while (argc > 0) {
 		if (strcmp(*argv, "sci") == 0) {
@@ -307,6 +308,7 @@ static int get_sci_portaddr(struct sci *sci, int *argcp, char ***argvp,
 			ret = ll_addr_a2n(sci->abuf, sizeof(sci->abuf), *argv);
 			if (ret < 0)
 				invarg("expected lladdr", *argv);
+			addr = *argv;
 			a = true;
 		} else if (optional) {
 			break;
@@ -322,6 +324,9 @@ static int get_sci_portaddr(struct sci *sci, int *argcp, char ***argvp,
 
 	if (!optional && !sci_complete(s, p, a, port_only))
 		return -1;
+
+	if (a && !p)
+		invarg("expected port after address", addr);
 
 	if (p && a)
 		sci->sci = make_sci(sci->abuf, sci->port);
