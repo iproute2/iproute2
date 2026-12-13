@@ -103,7 +103,7 @@ static int vti6_parse_opt(struct link_util *lu, int argc, char **argv,
 			okey = rta_getattr_u32(vtiinfo[IFLA_VTI_OKEY]);
 
 		if (vtiinfo[IFLA_VTI_LINK])
-			link = rta_getattr_u8(vtiinfo[IFLA_VTI_LINK]);
+			link = rta_getattr_u32(vtiinfo[IFLA_VTI_LINK]);
 
 		if (vtiinfo[IFLA_VTI_FWMARK])
 			fwmark = rta_getattr_u32(vtiinfo[IFLA_VTI_FWMARK]);
