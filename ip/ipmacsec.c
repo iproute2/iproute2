@@ -1307,10 +1307,10 @@ static void macsec_print_opt(struct link_util *lu, FILE *f, struct rtattr *tb[])
 	print_flag(tb, replay, IFLA_MACSEC_REPLAY_PROTECT);
 
 	if (tb[IFLA_MACSEC_WINDOW])
-		print_int(PRINT_ANY,
-			  "window",
-			  "window %d ",
-			  rta_getattr_u32(tb[IFLA_MACSEC_WINDOW]));
+		print_uint(PRINT_ANY,
+			   "window",
+			   "window %u ",
+			   rta_getattr_u32(tb[IFLA_MACSEC_WINDOW]));
 }
 
 static bool check_txsc_flags(bool es, bool scb, bool sci)
