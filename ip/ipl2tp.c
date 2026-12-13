@@ -773,6 +773,8 @@ static int do_add(int argc, char **argv)
 		}
 
 		ret = create_tunnel(&p);
+		if (ret)
+			return ret;
 	}
 
 	if (p.session) {
