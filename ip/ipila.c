@@ -265,7 +265,8 @@ static int do_add(int argc, char **argv)
 {
 	ILA_REQUEST(req, 1024, ILA_CMD_ADD, NLM_F_REQUEST);
 
-	ila_parse_opt(argc, argv, &req.n, true);
+	if (ila_parse_opt(argc, argv, &req.n, true))
+		return -1;
 
 	if (rtnl_talk(&genl_rth, &req.n, NULL) < 0)
 		return -2;
@@ -277,7 +278,8 @@ static int do_del(int argc, char **argv)
 {
 	ILA_REQUEST(req, 1024, ILA_CMD_DEL, NLM_F_REQUEST);
 
-	ila_parse_opt(argc, argv, &req.n, false);
+	if (ila_parse_opt(argc, argv, &req.n, false))
+		return -1;
 
 	if (rtnl_talk(&genl_rth, &req.n, NULL) < 0)
 		return -2;
