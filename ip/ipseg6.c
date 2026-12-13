@@ -56,16 +56,15 @@ static struct {
 
 static void print_dumphmac(struct rtattr *attrs[])
 {
-	char secret[64];
+	char secret[SEG6_HMAC_SECRET_LEN + 1] = {};
 	char *algstr;
 	__u8 slen = rta_getattr_u8(attrs[SEG6_ATTR_SECRETLEN]);
 	__u8 alg_id = rta_getattr_u8(attrs[SEG6_ATTR_ALGID]);
 
-	memset(secret, 0, 64);
-
-	if (slen > 63) {
-		fprintf(stderr, "HMAC secret length %d > 63, truncated\n", slen);
-		slen = 63;
+	if (slen > SEG6_HMAC_SECRET_LEN) {
+		fprintf(stderr, "HMAC secret length %d > %d, truncated\n",
+			slen, SEG6_HMAC_SECRET_LEN);
+		slen = SEG6_HMAC_SECRET_LEN;
 	}
 
 	memcpy(secret, RTA_DATA(attrs[SEG6_ATTR_SECRET]), slen);
