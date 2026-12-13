@@ -802,12 +802,16 @@ static int do_del(int argc, char **argv)
 	if ((p.session) && (p.session_id == 0))
 		missarg("session_id");
 
-	if (p.session_id)
+	if (p.session)
 		return delete_session(&p);
-	else
-		return delete_tunnel(&p);
 
-	return -1;
+	if (p.session_id) {
+		fprintf(stderr,
+			"Error: \"del tunnel\" does not take a session_id\n");
+		return -1;
+	}
+
+	return delete_tunnel(&p);
 }
 
 static int do_show(int argc, char **argv)
