@@ -754,7 +754,7 @@ static int xfrm_state_modify(int cmd, unsigned int flags, int argc, char **argv)
 		}
 	}
 
-	if (output_mark.v)
+	if (output_mark.v || output_mark.m)
 		addattr32(&req.n, sizeof(req.buf), XFRMA_OUTPUT_MARK, output_mark.v);
 
 	if (output_mark.m)
