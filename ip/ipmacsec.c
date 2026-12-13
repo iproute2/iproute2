@@ -1345,7 +1345,8 @@ static int macsec_parse_opt(struct link_util *lu, int argc, char **argv,
 {
 	int ret;
 	__u8 encoding_sa = 0xff;
-	__u32 window = -1;
+	__u32 window = 0;
+	bool window_set = false;
 	enum macsec_offload offload;
 	struct cipher_args cipher = {0};
 	enum macsec_validation_type validate;
@@ -1452,6 +1453,7 @@ static int macsec_parse_opt(struct link_util *lu, int argc, char **argv,
 			ret = get_u32(&window, *argv, 0);
 			if (ret)
 				invarg("expected replay window size", *argv);
+			window_set = true;
 		} else if (strcmp(*argv, "validate") == 0) {
 			NEXT_ARG();
 			validate = parse_one_of_deprecated("validate", *argv,
@@ -1493,12 +1495,12 @@ static int macsec_parse_opt(struct link_util *lu, int argc, char **argv,
 		return -1;
 	}
 
-	if (window != -1 && replay_protect == -1) {
+	if (window_set && replay_protect == -1) {
 		fprintf(stderr,
 			"replay window set, but replay protection not enabled. did you mean 'replay on window %u'?\n",
 			window);
 		return -1;
-	} else if (window == -1 && replay_protect == 1) {
+	} else if (!window_set && replay_protect == 1) {
 		fprintf(stderr,
 			"replay protection enabled, but no window set. did you mean 'replay on window VALUE'?\n");
 		return -1;
