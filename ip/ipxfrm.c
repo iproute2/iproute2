@@ -1364,6 +1364,7 @@ static int xfrm_selector_upspec_parse(struct xfrm_selector *sel,
 			sel->sport_mask = ~((__u16)0);
 			sel->dport_mask = ~((__u16)0);
 
+			filter.upspec_sport_mask = XFRM_FILTER_MASK_FULL;
 			filter.upspec_dport_mask = XFRM_FILTER_MASK_FULL;
 
 		} else {
