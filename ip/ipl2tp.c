@@ -343,6 +343,12 @@ static int get_response(struct nlmsghdr *n, void *arg)
 
 	parse_rtattr(attrs, L2TP_ATTR_MAX, (void *)ghdr + GENL_HDRLEN, len);
 
+	/* optional in a reply: do not keep the previous message's */
+	p->cookie_len = 0;
+	p->peer_cookie_len = 0;
+	p->reorder_timeout = 0;
+	p->ifname = NULL;
+
 	if (attrs[L2TP_ATTR_PW_TYPE])
 		p->pw_type = rta_getattr_u16(attrs[L2TP_ATTR_PW_TYPE]);
 	if (attrs[L2TP_ATTR_ENCAP_TYPE])
