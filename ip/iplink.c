@@ -1708,13 +1708,13 @@ static int iplink_afstats(int argc, char **argv)
 				      NULL, NULL) < 0) {
 		perror("Cannot send dump request");
 		delete_json_obj();
-		return 1;
+		return -1;
 	}
 
 	if (rtnl_dump_filter(&rth, print_af_stats, &ctx) < 0) {
 		fprintf(stderr, "Dump terminated\n");
 		delete_json_obj();
-		return 1;
+		return -1;
 	}
 
 	delete_json_obj();
@@ -1839,10 +1839,8 @@ int do_iplink(int argc, char **argv)
 	if (matches(*argv, "xstats") == 0)
 		return iplink_ifla_xstats(argc-1, argv+1);
 
-	if (matches(*argv, "afstats") == 0) {
-		iplink_afstats(argc-1, argv+1);
-		return 0;
-	}
+	if (matches(*argv, "afstats") == 0)
+		return iplink_afstats(argc-1, argv+1);
 
 	if (matches(*argv, "property") == 0)
 		return iplink_prop(argc-1, argv+1);
