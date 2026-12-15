@@ -2795,7 +2795,7 @@ static void flower_print_pfcp_opts(const char *name, struct rtattr *attr,
 	open_json_array(PRINT_JSON, name);
 	open_json_object(NULL);
 	print_uint(PRINT_JSON, "type", NULL, type);
-	print_uint(PRINT_JSON, "seid", NULL, seid);
+	print_u64(PRINT_JSON, "seid", NULL, seid);
 	close_json_object();
 	close_json_array(PRINT_JSON, name);
 
