@@ -226,6 +226,11 @@ int do_seg6(int argc, char **argv)
 			}
 			opts.cmd = SEG6_CMD_SETHMAC;
 			opts.pass = getpass(HMAC_KEY_PROMPT);
+			if (opts.pass == NULL) {
+				fprintf(stderr, "Error: unable to read hmac secret: %s\n",
+					strerror(errno));
+				return -1;
+			}
 			if (strlen(opts.pass) > SEG6_HMAC_SECRET_LEN) {
 				fprintf(stderr,
 					"Error: hmac secret is longer than %d bytes\n",
