@@ -217,7 +217,7 @@ static int tbf_parse_opt(const struct qdisc_util *qu, int argc, char **argv,
 		fprintf(stderr, "tbf: failed to calculate rate table.\n");
 		return -1;
 	}
-	opt.buffer = tc_calc_xmittime(opt.rate.rate, buffer64);
+	opt.buffer = tc_calc_xmittime(rate64, buffer64);
 	if (opt.buffer == UINT_MAX) {
 		fprintf(stderr, "tbf: burst out of range\n");
 		return -1;
