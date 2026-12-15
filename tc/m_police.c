@@ -164,8 +164,10 @@ action_ctrl_ok:
 	if (!ok)
 		return -1;
 
-	if (rate64 && avrate)
+	if (rate64 && avrate) {
+		fprintf(stderr, "'rate' and 'avrate' are not allowed in same action.\n");
 		return -1;
+	}
 
 	/* Must at least do late binding, use TB or ewma policing */
 	if (!rate64 && !avrate && !p.index && !mtu && !pps64) {
