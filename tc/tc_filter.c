@@ -524,7 +524,7 @@ static int tc_filter_get(int cmd, unsigned int flags, int argc, char **argv)
 	if (chain_index_set)
 		addattr32(&req.n, sizeof(req), TCA_CHAIN, chain_index);
 
-	if (req.t.tcm_parent == TC_H_UNSPEC) {
+	if (req.t.tcm_parent == TC_H_UNSPEC && !block_index) {
 		fprintf(stderr, "Must specify filter parent\n");
 		return -1;
 	}
