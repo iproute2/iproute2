@@ -156,7 +156,7 @@ static int choke_parse_opt(const struct qdisc_util *qu, int argc, char **argv,
 	tail = addattr_nest(n, 1024, TCA_OPTIONS);
 	addattr_l(n, 1024, TCA_CHOKE_PARMS, &opt, sizeof(opt));
 	addattr_l(n, 1024, TCA_CHOKE_STAB, sbuf, 256);
-	max_P = probability * pow(2, 32);
+	max_P = tc_red_max_P(probability);
 	addattr_l(n, 1024, TCA_CHOKE_MAX_P, &max_P, sizeof(max_P));
 	addattr_nest_end(n, tail);
 	return 0;

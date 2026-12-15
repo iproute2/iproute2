@@ -44,6 +44,14 @@ int tc_red_eval_P(unsigned int qmin, unsigned int qmax, double prob)
 	return i;
 }
 
+/* max_P is probability * 2^32; a probability of 1 does not fit */
+__u32 tc_red_max_P(double prob)
+{
+	if (prob >= 1.0)
+		return UINT32_MAX;
+	return prob * pow(2, 32);
+}
+
 /*
    burst + 1 - qmin/avpkt < (1-(1-W)^burst)/W
  */

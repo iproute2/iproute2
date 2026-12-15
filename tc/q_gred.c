@@ -264,7 +264,7 @@ static int gred_parse_opt(const struct qdisc_util *qu, int argc, char **argv, st
 	tail = addattr_nest(n, 1024, TCA_OPTIONS);
 	addattr_l(n, 1024, TCA_GRED_PARMS, &opt, sizeof(opt));
 	addattr_l(n, 1024, TCA_GRED_STAB, sbuf, 256);
-	max_P = probability * pow(2, 32);
+	max_P = tc_red_max_P(probability);
 	addattr32(n, 1024, TCA_GRED_MAX_P, max_P);
 
 	vqs = addattr_nest(n, 1024, TCA_GRED_VQ_LIST);

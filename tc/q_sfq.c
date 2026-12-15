@@ -188,7 +188,7 @@ static int sfq_parse_opt(const struct qdisc_util *qu, int argc, char **argv, str
 			return -1;
 		}
 		opt.Plog = wlog;
-		opt.max_P = probability * pow(2, 32);
+		opt.max_P = tc_red_max_P(probability);
 	}
 
 	if (ok || red)
