@@ -22,18 +22,14 @@ static int cgroup_parse_opt(const struct filter_util *qu, char *handle,
 {
 	struct tcmsg *t = NLMSG_DATA(n);
 	struct rtattr *tail;
-	long h = 0;
 
 	if (handle) {
-		h = strtol(handle, NULL, 0);
-		if (h == LONG_MIN || h == LONG_MAX) {
+		if (get_u32(&t->tcm_handle, handle, 0)) {
 			fprintf(stderr, "Illegal handle \"%s\", must be numeric.\n",
 			    handle);
 			return -1;
 		}
 	}
-
-	t->tcm_handle = h;
 
 	tail = (struct rtattr *)(((void *)n)+NLMSG_ALIGN(n->nlmsg_len));
 	addattr_l(n, MAX_MSG, TCA_OPTIONS, NULL, 0);
