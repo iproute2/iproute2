@@ -361,8 +361,10 @@ int parse_ematch(int *argc_p, char ***argv_p, int tca_id, struct nlmsghdr *n)
 	free_ematch_err();
 
 	/* undo look ahead by parser */
-	ematch_argc++;
-	ematch_argv--;
+	if (ematch_char > 0) {
+		ematch_argc++;
+		ematch_argv--;
+	}
 
 	if (ematch_root) {
 		struct rtattr *tail, *tail_list;
