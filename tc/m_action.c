@@ -696,7 +696,7 @@ static int tc_action_gd(int cmd, unsigned int flags,
 
 	if (ret < 0) {
 		fprintf(stderr, "We have an error talking to the kernel\n");
-		return 1;
+		return -1;
 	}
 
 	if (cmd == RTM_GETACTION) {
@@ -706,7 +706,7 @@ static int tc_action_gd(int cmd, unsigned int flags,
 			fprintf(stderr, "Dump terminated\n");
 			free(ans);
 			delete_json_obj();
-			return 1;
+			return -1;
 		}
 		delete_json_obj();
 	}
