@@ -681,8 +681,9 @@ static void print_rta_metrics(FILE *fp, const struct rtattr *rta)
 			}
 			break;
 		case RTAX_CC_ALGO:
-			print_string(PRINT_ANY, "congestion",
-				     "%s ", rta_getattr_str(mxrta[i]));
+			if (mxrta[i])
+				print_string(PRINT_ANY, "congestion", "%s ",
+					     rta_getattr_str(mxrta[i]));
 			break;
 		}
 	}
