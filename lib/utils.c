@@ -1097,7 +1097,7 @@ const char *family_name(int family)
  * Open addressing, the oldest entry in the probe window is replaced,
  * so memory stays bounded for long running ip monitor.
  */
-#define NHASH_BITS	5
+#define NHASH_BITS	8
 #define NHASH		(1u << NHASH_BITS)
 #define NPROBE		4
 
