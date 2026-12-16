@@ -78,15 +78,30 @@ static void esc_ctl(unsigned char *str, int len)
 	for (i = 0; i < len;) {
 		// even with a proper locale, strings might be corrupt
 		int n = UTF_tab[*str];
+		int j;
 
 		if (n < 0 || i + n > len) {
 			esc_all(str);
 			return;
 		}
+		// a lead byte only covers the following bytes if they
+		// really are continuations, otherwise the sequence is
+		// corrupt and skipping it would hide the bytes inside
+		for (j = 1; j < n; j++) {
+			if ((str[j] & 0xc0) != 0x80) {
+				esc_all(str);
+				return;
+			}
+		}
 		// and eliminate those non-printing control characters,
 		// plus double quote which callers use as a delimiter
 		if (*str < 0x20 || *str == 0x7f || *str == '"')
 			*str = '?';
+		// C1 controls arrive as U+0080..U+009F, two bytes
+		else if (n == 2 && *str == 0xc2 && str[1] <= 0x9f) {
+			*str = '?';
+			str[1] = '?';
+		}
 		str += n;
 		i += n;
 	}
