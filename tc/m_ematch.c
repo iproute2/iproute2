@@ -390,8 +390,8 @@ int parse_ematch(int *argc_p, char ***argv_p, int tca_id, struct nlmsghdr *n)
 	return 0;
 }
 
-static int print_ematch_seq(FILE *fd, struct rtattr **tb, int start,
-			    int prefix)
+static int print_ematch_seq(FILE *fd, struct rtattr **tb, int nmatches,
+			    int start, int prefix)
 {
 	int n, i = start;
 	struct tcf_ematch_hdr *hdr;
@@ -399,7 +399,7 @@ static int print_ematch_seq(FILE *fd, struct rtattr **tb, int start,
 	void *data;
 
 	for (;;) {
-		if (tb[i] == NULL)
+		if (i > nmatches || tb[i] == NULL)
 			return -1;
 
 		dlen = RTA_PAYLOAD(tb[i]) - sizeof(*hdr);
@@ -420,10 +420,14 @@ static int print_ematch_seq(FILE *fd, struct rtattr **tb, int start,
 				return -1;
 
 			ref = *(__u32 *) data;
+			/* Like the kernel, only allow forward references */
+			if (ref < i || ref >= nmatches)
+				return -1;
 			fprintf(fd, "(\n");
 			for (n = 0; n <= prefix; n++)
 				fprintf(fd, "  ");
-			if (print_ematch_seq(fd, tb, ref + 1, prefix + 1) < 0)
+			if (print_ematch_seq(fd, tb, nmatches, ref + 1,
+					     prefix + 1) < 0)
 				return -1;
 			for (n = 0; n < prefix; n++)
 				fprintf(fd, "  ");
@@ -481,7 +485,7 @@ static int print_ematch_list(FILE *fd, struct tcf_ematch_tree_hdr *hdr,
 			goto errout;
 
 		fprintf(fd, "\n  ");
-		if (print_ematch_seq(fd, tb, 1, 1) < 0)
+		if (print_ematch_seq(fd, tb, hdr->nmatches, 1, 1) < 0)
 			goto errout;
 	}
 
