@@ -8,7 +8,6 @@
  *	Masahide NAKAMURA @USAGI
  */
 
-#include <alloca.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -535,7 +534,23 @@ static inline void xfrm_algo_print(struct xfrm_algo *algo, int type, int len,
 static void xfrm_aead_print(struct xfrm_algo_aead *algo, int len,
 			    FILE *fp, const char *prefix, bool nokeys)
 {
-	struct xfrm_algo *base_algo = alloca(sizeof(*base_algo) + algo->alg_key_len / 8);
+	struct xfrm_algo *base_algo;
+
+	if (len < sizeof(*algo) ||
+	    len - sizeof(*algo) < algo->alg_key_len / 8) {
+		if (prefix)
+			fputs(prefix, fp);
+		fprintf(fp, "%s (ERROR truncated)",
+			strxf_algotype(XFRMA_ALG_AEAD));
+		fprintf(fp, "%s", _SL_);
+		return;
+	}
+
+	base_algo = malloc(sizeof(*base_algo) + algo->alg_key_len / 8);
+	if (!base_algo) {
+		fprintf(stderr, "Error: cannot allocate buffer for algorithm\n");
+		return;
+	}
 
 	memcpy(base_algo->alg_name, algo->alg_name, sizeof(base_algo->alg_name));
 	base_algo->alg_key_len = algo->alg_key_len;
@@ -543,6 +558,7 @@ static void xfrm_aead_print(struct xfrm_algo_aead *algo, int len,
 
 	__xfrm_algo_print(base_algo, XFRMA_ALG_AEAD, len, fp, prefix, 0,
 			  nokeys);
+	free(base_algo);
 
 	fprintf(fp, " %d", algo->alg_icv_len);
 
@@ -552,7 +568,23 @@ static void xfrm_aead_print(struct xfrm_algo_aead *algo, int len,
 static void xfrm_auth_trunc_print(struct xfrm_algo_auth *algo, int len,
 				  FILE *fp, const char *prefix, bool nokeys)
 {
-	struct xfrm_algo *base_algo = alloca(sizeof(*base_algo) + algo->alg_key_len / 8);
+	struct xfrm_algo *base_algo;
+
+	if (len < sizeof(*algo) ||
+	    len - sizeof(*algo) < algo->alg_key_len / 8) {
+		if (prefix)
+			fputs(prefix, fp);
+		fprintf(fp, "%s (ERROR truncated)",
+			strxf_algotype(XFRMA_ALG_AUTH_TRUNC));
+		fprintf(fp, "%s", _SL_);
+		return;
+	}
+
+	base_algo = malloc(sizeof(*base_algo) + algo->alg_key_len / 8);
+	if (!base_algo) {
+		fprintf(stderr, "Error: cannot allocate buffer for algorithm\n");
+		return;
+	}
 
 	memcpy(base_algo->alg_name, algo->alg_name, sizeof(base_algo->alg_name));
 	base_algo->alg_key_len = algo->alg_key_len;
@@ -560,6 +592,7 @@ static void xfrm_auth_trunc_print(struct xfrm_algo_auth *algo, int len,
 
 	__xfrm_algo_print(base_algo, XFRMA_ALG_AUTH_TRUNC, len, fp, prefix, 0,
 			  nokeys);
+	free(base_algo);
 
 	fprintf(fp, " %d", algo->alg_trunc_len);
 
