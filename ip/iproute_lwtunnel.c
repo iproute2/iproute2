@@ -120,13 +120,15 @@ static void print_srh(FILE *fp, struct ipv6_sr_hdr *srh)
 	else
 		fprintf(fp, "] ");
 
-	if (sr_has_hmac(srh)) {
+	if (sr_has_hmac(srh) &&
+	    srh->hdrlen >= (srh->first_segment + 1) * 2 + 5) {
 		unsigned int offset = ((srh->hdrlen + 1) << 3) - 40;
-		struct sr6_tlv_hmac *tlv;
+		const struct sr6_tlv_hmac *tlv
+			= (struct sr6_tlv_hmac *)((char *)srh + offset);
 
-		tlv = (struct sr6_tlv_hmac *)((char *)srh + offset);
-		print_0xhex(PRINT_ANY, "hmac",
-			    "hmac %llX ", ntohl(tlv->hmackeyid));
+		if (tlv->tlvhdr.type == SR6_TLV_HMAC && tlv->tlvhdr.len == 38)
+			print_0xhex(PRINT_ANY, "hmac",
+				    "hmac %llX ", ntohl(tlv->hmackeyid));
 	}
 }
 
