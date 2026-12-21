@@ -121,6 +121,7 @@ tc \- show / manipulate traffic control settings
 .P
 .ti 8
 .IR OPTIONS " := {"
+\fB[ -V\fR[\fIersion\fR] \fB] \fR| \fB[ -h\fR[\fIelp\fR] \fB] \fR|
 \fB[ -force ] \fR|
 \fB[ -b\fR[\fIatch\fR] \fIfilename\fR \fB] \fR|
 \fB[ \fB-n\fR[\fIetns\fR] name \fB] \fR|
@@ -682,6 +683,16 @@ the given file and dumps its contents. The file has to be in binary
 format and contain netlink messages.
 
 .SH OPTIONS
+
+.TP
+.BR "\-V" , " \-Version"
+print the version of the
+.B tc
+utility and exit.
+
+.TP
+.BR "\-h" , " \-help"
+print usage and exit.
 
 .TP
 .BR "\-b", " \-batch " <FILENAME>
