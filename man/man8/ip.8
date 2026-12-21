@@ -23,27 +23,30 @@ ip \- show / manipulate routing, network devices, interfaces and tunnels
  l2tp " | " link " | " macsec " | " maddress " | " monitor " | " mptcp " | "\
  mroute " | " mrule " | " neighbor " | " neighbour " | " netconf " | "\
  netns " | " nexthop " | " ntable " | " ntbl " | " route " | " rule " | "\
- sr " | " tap " | " tcpmetrics " | " token " | " tunnel " | " tuntap " | "\
+ sr " | " stats " | " tap " | " tcpmetrics " | " token " | " tunnel " | "\
+ tuntap " | "\
  vrf " | " xfrm " }"
 .sp
 
 .ti -8
 .IR OPTIONS " := { "
 \fB\-V\fR[\fIersion\fR] |
+\fB\-he\fR[\fIlp\fR] |
 \fB\-h\fR[\fIuman-readable\fR] |
 \fB\-s\fR[\fItatistics\fR] |
 \fB\-d\fR[\fIetails\fR] |
 \fB\-r\fR[\fIesolve\fR] |
 \fB\-iec\fR |
 \fB\-f\fR[\fIamily\fR] {
-.BR inet " | " inet6 " | " link " } | "
+.BR inet " | " inet6 " | " mpls " | " bridge " | " link " } | "
 \fB-4\fR |
 \fB-6\fR |
+\fB-M\fR |
 \fB-B\fR |
 \fB-0\fR |
 \fB-l\fR[\fIoops\fR] { \fBmaximum-addr-flush-attempts\fR } |
 \fB\-o\fR[\fIneline\fR] |
-\fB\-rc\fR[\fIvbuf\fR] [\fBsize\fR] |
+\fB\-rc\fR[\fIvbuf\fR] \fIsize\fR |
 \fB\-t\fR[\fIimestamp\fR] |
 \fB\-ts\fR[\fIhort\fR] |
 \fB\-n\fR[\fIetns\fR] name |
@@ -51,8 +54,11 @@ ip \- show / manipulate routing, network devices, interfaces and tunnels
 \fB\-a\fR[\fIll\fR] |
 \fB\-c\fR[\fIolor\fR] |
 \fB\-br\fR[\fIief\fR] |
-\fB\-j\fR[son\fR] |
-\fB\-p\fR[retty\fR] }
+\fB\-j\fR[\fIson\fR] |
+\fB\-p\fR[\fIretty\fR] |
+\fB\-force\fR |
+\fB\-b\fR[\fIatch\fR] \fIfilename\fR |
+\fB\-echo\fR }
 
 .SH OPTIONS
 
@@ -63,12 +69,25 @@ Print the version of the
 utility and exit.
 
 .TP
+.BR "\-he" , " \-help"
+Print usage and exit. Note that
+.B \-h
+selects
+.B \-human-readable
+instead, so the shortest form of this option is
+.BR \-he .
+
+.TP
 .BR "\-h", " \-human", " \-human-readable"
 output statistics with human readable values followed by suffix.
 
 .TP
 .BR "\-b", " \-batch " <FILENAME>
-Read commands from provided file or standard input and invoke them.
+Read commands from provided file and invoke them. Use
+.B \-
+as
+.I FILENAME
+to read from standard input.
 First failure will cause termination of ip.
 
 .TP
