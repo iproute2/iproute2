@@ -121,13 +121,15 @@ tc \- show / manipulate traffic control settings
 .P
 .ti 8
 .IR OPTIONS " := {"
-\fB[ -force ] -b\fR[\fIatch\fR] \fB[ filename ] \fR|
+\fB[ -force ] \fR|
+\fB[ -b\fR[\fIatch\fR] \fIfilename\fR \fB] \fR|
 \fB[ \fB-n\fR[\fIetns\fR] name \fB] \fR|
 \fB[ \fB-N\fR[\fIumeric\fR] \fB] \fR|
 \fB[ \fB-nm \fR| \fB-nam\fR[\fIes\fR] \fB] \fR|
-\fB[ \fR{ \fB-cf \fR| \fB-c\fR[\fIonf\fR] \fR} \fB[ filename ] \fB] \fR
-\fB[ -t\fR[\fIimestamp\fR] \fB] \fR| \fB[ -t\fR[\fIshort\fR] \fB] \fR|
-\fB[ -o\fR[\fIneline\fR] \fB] \fR| \fB[ -echo ]\fR }
+\fB[ \fR{ \fB-cf \fR| \fB-co\fR[\fInf\fR] \fR} \fIpath\fR \fB] \fR|
+\fB[ -t\fR[\fIimestamp\fR] \fB] \fR| \fB[ -ts\fR[\fIhort\fR] \fB] \fR|
+\fB[ -o\fR[\fIneline\fR] \fB] \fR| \fB[ -br\fR[\fIief\fR] \fB] \fR|
+\fB[ -echo ]\fR }
 
 .ti 8
 .IR FORMAT " := {"
@@ -682,8 +684,12 @@ format and contain netlink messages.
 .SH OPTIONS
 
 .TP
-.BR "\-b", " \-b filename", " \-batch", " \-batch filename"
-read commands from provided file or standard input and invoke them.
+.BR "\-b", " \-batch " <FILENAME>
+read commands from provided file and invoke them. Use
+.B \-
+as
+.I FILENAME
+to read from standard input.
 First failure will cause termination of tc.
 
 .TP
@@ -742,6 +748,15 @@ When\fB\ tc monitor\fR\ runs, print timestamp before the event message in format
 .BR "\-ts", " \-tshort"
 When\fB\ tc monitor\fR\ runs, prints short timestamp before the event message in format:
    [<YYYY>-<MM>-<DD>T<hh:mm:ss>.<ms>]
+
+.TP
+.BR "\-br", " \-brief"
+request a terse dump from the kernel, omitting per-element detail.
+Only
+.B filter
+and
+.B action
+dumps honour this.
 
 .TP
 .BR "\-echo"
