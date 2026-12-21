@@ -190,14 +190,15 @@ static void usage(void)
 {
 	fprintf(stderr,
 		"Usage:	tc [ OPTIONS ] OBJECT { COMMAND | help }\n"
-		"	tc [-force] -batch filename\n"
+		"	tc [-force] -b[atch] filename\n"
 		"where  OBJECT := { qdisc | class | filter | chain |\n"
 		"		    action | monitor | exec }\n"
-		"       OPTIONS := { -V[ersion] | -s[tatistics] | -d[etails] | -r[aw] |\n"
-		"		    -o[neline] | -j[son] | -p[retty] | -c[olor]\n"
-		"		    -b[atch] [filename] | -n[etns] name | -N[umeric] |\n"
-		"		     -nm | -nam[es] | { -cf | -conf } path\n"
-		"		     -br[ief] | -echo }\n");
+		"       OPTIONS := { -V[ersion] | -h[elp] | -s[tatistics] | -d[etails] |\n"
+		"		    -r[aw] | -i[ec] | -g[raph] | -o[neline] | -j[son] |\n"
+		"		    -p[retty] | -col[or] | -force | -b[atch] filename |\n"
+		"		    -n[etns] name | -N[umeric] | -nm | -nam[es] |\n"
+		"		    { -cf | -co[nf] } path | -t[imestamp] | -ts[hort] |\n"
+		"		    -br[ief] | -echo }\n");
 }
 
 static int do_cmd(int argc, char **argv)
