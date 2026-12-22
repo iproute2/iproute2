@@ -2497,7 +2497,8 @@ static void flower_print_ip_addr(char *name, __be16 eth_type,
 {
 	struct rtattr *addr_attr;
 	struct rtattr *mask_attr;
-	SPRINT_BUF(out);
+	/* a non-prefix mask prints as a second address */
+	char out[2 * INET6_ADDRSTRLEN];
 	size_t done;
 	int family;
 	size_t len;
@@ -2520,12 +2521,14 @@ static void flower_print_ip_addr(char *name, __be16 eth_type,
 		return;
 	if (!mask_attr || RTA_PAYLOAD(mask_attr) != len)
 		return;
-	done = sprintf(out, "%s", rt_addr_n2a_rta(family, addr_attr));
+	done = snprintf(out, sizeof(out), "%s",
+			rt_addr_n2a_rta(family, addr_attr));
 	bits = __mask_bits(RTA_DATA(mask_attr), len);
 	if (bits < 0)
-		sprintf(out + done, "/%s", rt_addr_n2a_rta(family, mask_attr));
+		snprintf(out + done, sizeof(out) - done, "/%s",
+			 rt_addr_n2a_rta(family, mask_attr));
 	else if (bits < len * 8)
-		sprintf(out + done, "/%d", bits);
+		snprintf(out + done, sizeof(out) - done, "/%d", bits);
 
 	print_indent_name_value(name, out);
 }
