@@ -26,11 +26,11 @@ static int node_list_cb(const struct nlmsghdr *nlh, void *data)
 	char str[33] = {};
 	uint32_t addr;
 
-	mnl_attr_parse(nlh, sizeof(struct genlmsghdr), parse_attrs, info);
+	mnl_attr_parse(nlh, sizeof(struct genlmsghdr), parse_attrs, ATTR_TB(info));
 	if (!info[TIPC_NLA_NODE])
 		return MNL_CB_ERROR;
 
-	mnl_attr_parse_nested(info[TIPC_NLA_NODE], parse_attrs, attrs);
+	mnl_attr_parse_nested(info[TIPC_NLA_NODE], parse_attrs, ATTR_TB(attrs));
 	if (!attrs[TIPC_NLA_NODE_ADDR])
 		return MNL_CB_ERROR;
 
@@ -307,11 +307,11 @@ static int nodeid_get_cb(const struct nlmsghdr *nlh, void *data)
 	uint64_t *w0 = (uint64_t *) &id[0];
 	uint64_t *w1 = (uint64_t *) &id[8];
 
-	mnl_attr_parse(nlh, sizeof(struct genlmsghdr), parse_attrs, info);
+	mnl_attr_parse(nlh, sizeof(struct genlmsghdr), parse_attrs, ATTR_TB(info));
 	if (!info[TIPC_NLA_NET])
 		return MNL_CB_ERROR;
 
-	mnl_attr_parse_nested(info[TIPC_NLA_NET], parse_attrs, attrs);
+	mnl_attr_parse_nested(info[TIPC_NLA_NET], parse_attrs, ATTR_TB(attrs));
 	if (!attrs[TIPC_NLA_NET_ID])
 		return MNL_CB_ERROR;
 
@@ -347,11 +347,11 @@ static int netid_get_cb(const struct nlmsghdr *nlh, void *data)
 	struct nlattr *info[TIPC_NLA_MAX + 1] = {};
 	struct nlattr *attrs[TIPC_NLA_NET_MAX + 1] = {};
 
-	mnl_attr_parse(nlh, sizeof(struct genlmsghdr), parse_attrs, info);
+	mnl_attr_parse(nlh, sizeof(struct genlmsghdr), parse_attrs, ATTR_TB(info));
 	if (!info[TIPC_NLA_NET])
 		return MNL_CB_ERROR;
 
-	mnl_attr_parse_nested(info[TIPC_NLA_NET], parse_attrs, attrs);
+	mnl_attr_parse_nested(info[TIPC_NLA_NET], parse_attrs, ATTR_TB(attrs));
 	if (!attrs[TIPC_NLA_NET_ID])
 		return MNL_CB_ERROR;
 

@@ -18,8 +18,13 @@ extern struct mnlu_gen_socket tipc_nlg;
 
 int parse_attrs(const struct nlattr *attr, void *data)
 {
-	const struct nlattr **tb = data;
+	const struct attr_tb *t = data;
+	const struct nlattr **tb = t->tb;
 	int type = mnl_attr_get_type(attr);
+
+	/* Skip attributes the table has no room for (unknown to us) */
+	if (mnl_attr_type_valid(attr, t->max) < 0)
+		return MNL_CB_OK;
 
 	tb[type] = attr;
 

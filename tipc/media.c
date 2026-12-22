@@ -23,11 +23,11 @@ static int media_list_cb(const struct nlmsghdr *nlh, void *data)
 	struct nlattr *info[TIPC_NLA_MAX + 1] = {};
 	struct nlattr *attrs[TIPC_NLA_MEDIA_MAX + 1] = {};
 
-	mnl_attr_parse(nlh, sizeof(*genl), parse_attrs, info);
+	mnl_attr_parse(nlh, sizeof(*genl), parse_attrs, ATTR_TB(info));
 	if (!info[TIPC_NLA_MEDIA])
 		return MNL_CB_ERROR;
 
-	mnl_attr_parse_nested(info[TIPC_NLA_MEDIA], parse_attrs, attrs);
+	mnl_attr_parse_nested(info[TIPC_NLA_MEDIA], parse_attrs, ATTR_TB(attrs));
 	if (!attrs[TIPC_NLA_MEDIA_NAME])
 		return MNL_CB_ERROR;
 
@@ -61,15 +61,15 @@ static int media_get_cb(const struct nlmsghdr *nlh, void *data)
 	struct nlattr *attrs[TIPC_NLA_MEDIA_MAX + 1] = {};
 	struct nlattr *props[TIPC_NLA_PROP_MAX + 1] = {};
 
-	mnl_attr_parse(nlh, sizeof(*genl), parse_attrs, info);
+	mnl_attr_parse(nlh, sizeof(*genl), parse_attrs, ATTR_TB(info));
 	if (!info[TIPC_NLA_MEDIA])
 		return MNL_CB_ERROR;
 
-	mnl_attr_parse_nested(info[TIPC_NLA_MEDIA], parse_attrs, attrs);
+	mnl_attr_parse_nested(info[TIPC_NLA_MEDIA], parse_attrs, ATTR_TB(attrs));
 	if (!attrs[TIPC_NLA_MEDIA_PROP])
 		return MNL_CB_ERROR;
 
-	mnl_attr_parse_nested(attrs[TIPC_NLA_MEDIA_PROP], parse_attrs, props);
+	mnl_attr_parse_nested(attrs[TIPC_NLA_MEDIA_PROP], parse_attrs, ATTR_TB(props));
 	if (!props[*prop])
 		return MNL_CB_ERROR;
 

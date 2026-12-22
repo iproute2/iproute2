@@ -30,15 +30,15 @@ static int nametable_show_cb(const struct nlmsghdr *nlh, void *data)
 	const char *scope[] = { "", "zone", "cluster", "node" };
 	char str[33] = {0,};
 
-	mnl_attr_parse(nlh, sizeof(*genl), parse_attrs, info);
+	mnl_attr_parse(nlh, sizeof(*genl), parse_attrs, ATTR_TB(info));
 	if (!info[TIPC_NLA_NAME_TABLE])
 		return MNL_CB_ERROR;
 
-	mnl_attr_parse_nested(info[TIPC_NLA_NAME_TABLE], parse_attrs, attrs);
+	mnl_attr_parse_nested(info[TIPC_NLA_NAME_TABLE], parse_attrs, ATTR_TB(attrs));
 	if (!attrs[TIPC_NLA_NAME_TABLE_PUBL])
 		return MNL_CB_ERROR;
 
-	mnl_attr_parse_nested(attrs[TIPC_NLA_NAME_TABLE_PUBL], parse_attrs, publ);
+	mnl_attr_parse_nested(attrs[TIPC_NLA_NAME_TABLE_PUBL], parse_attrs, ATTR_TB(publ));
 	if (!publ[TIPC_NLA_NAME_TABLE_PUBL])
 		return MNL_CB_ERROR;
 

@@ -35,11 +35,11 @@ static int link_list_cb(const struct nlmsghdr *nlh, void *data)
 	struct nlattr *info[TIPC_NLA_MAX + 1] = {};
 	struct nlattr *attrs[TIPC_NLA_LINK_MAX + 1] = {};
 
-	mnl_attr_parse(nlh, sizeof(*genl), parse_attrs, info);
+	mnl_attr_parse(nlh, sizeof(*genl), parse_attrs, ATTR_TB(info));
 	if (!info[TIPC_NLA_LINK])
 		return MNL_CB_ERROR;
 
-	mnl_attr_parse_nested(info[TIPC_NLA_LINK], parse_attrs, attrs);
+	mnl_attr_parse_nested(info[TIPC_NLA_LINK], parse_attrs, ATTR_TB(attrs));
 	if (!attrs[TIPC_NLA_LINK_NAME])
 		return MNL_CB_ERROR;
 
@@ -86,15 +86,15 @@ static int link_get_cb(const struct nlmsghdr *nlh, void *data)
 	struct nlattr *attrs[TIPC_NLA_LINK_MAX + 1] = {};
 	struct nlattr *props[TIPC_NLA_PROP_MAX + 1] = {};
 
-	mnl_attr_parse(nlh, sizeof(*genl), parse_attrs, info);
+	mnl_attr_parse(nlh, sizeof(*genl), parse_attrs, ATTR_TB(info));
 	if (!info[TIPC_NLA_LINK])
 		return MNL_CB_ERROR;
 
-	mnl_attr_parse_nested(info[TIPC_NLA_LINK], parse_attrs, attrs);
+	mnl_attr_parse_nested(info[TIPC_NLA_LINK], parse_attrs, ATTR_TB(attrs));
 	if (!attrs[TIPC_NLA_LINK_PROP])
 		return MNL_CB_ERROR;
 
-	mnl_attr_parse_nested(attrs[TIPC_NLA_LINK_PROP], parse_attrs, props);
+	mnl_attr_parse_nested(attrs[TIPC_NLA_LINK_PROP], parse_attrs, ATTR_TB(props));
 	if (!props[*prop])
 		return MNL_CB_ERROR;
 
@@ -185,15 +185,15 @@ static int cmd_link_get_bcast_cb(const struct nlmsghdr *nlh, void *data)
 	struct nlattr *props[TIPC_NLA_PROP_MAX + 1] = {};
 	int bc_mode;
 
-	mnl_attr_parse(nlh, sizeof(*genl), parse_attrs, info);
+	mnl_attr_parse(nlh, sizeof(*genl), parse_attrs, ATTR_TB(info));
 	if (!info[TIPC_NLA_LINK])
 		return MNL_CB_ERROR;
 
-	mnl_attr_parse_nested(info[TIPC_NLA_LINK], parse_attrs, attrs);
+	mnl_attr_parse_nested(info[TIPC_NLA_LINK], parse_attrs, ATTR_TB(attrs));
 	if (!attrs[TIPC_NLA_LINK_PROP])
 		return MNL_CB_ERROR;
 
-	mnl_attr_parse_nested(attrs[TIPC_NLA_LINK_PROP], parse_attrs, props);
+	mnl_attr_parse_nested(attrs[TIPC_NLA_LINK_PROP], parse_attrs, ATTR_TB(props));
 	if (!props[*prop])
 		return MNL_CB_ERROR;
 
@@ -506,17 +506,17 @@ static int link_stat_show_cb(const struct nlmsghdr *nlh, void *data)
 	struct nlattr *prop[TIPC_NLA_PROP_MAX + 1] = {};
 	struct nlattr *stats[TIPC_NLA_STATS_MAX + 1] = {};
 
-	mnl_attr_parse(nlh, sizeof(*genl), parse_attrs, info);
+	mnl_attr_parse(nlh, sizeof(*genl), parse_attrs, ATTR_TB(info));
 	if (!info[TIPC_NLA_LINK])
 		return MNL_CB_ERROR;
 
-	mnl_attr_parse_nested(info[TIPC_NLA_LINK], parse_attrs, attrs);
+	mnl_attr_parse_nested(info[TIPC_NLA_LINK], parse_attrs, ATTR_TB(attrs));
 	if (!attrs[TIPC_NLA_LINK_NAME] || !attrs[TIPC_NLA_LINK_PROP] ||
 	    !attrs[TIPC_NLA_LINK_STATS])
 		return MNL_CB_ERROR;
 
-	mnl_attr_parse_nested(attrs[TIPC_NLA_LINK_PROP], parse_attrs, prop);
-	mnl_attr_parse_nested(attrs[TIPC_NLA_LINK_STATS], parse_attrs, stats);
+	mnl_attr_parse_nested(attrs[TIPC_NLA_LINK_PROP], parse_attrs, ATTR_TB(prop));
+	mnl_attr_parse_nested(attrs[TIPC_NLA_LINK_STATS], parse_attrs, ATTR_TB(stats));
 
 	name = mnl_attr_get_str(attrs[TIPC_NLA_LINK_NAME]);
 
@@ -806,11 +806,11 @@ static int link_mon_summary_cb(const struct nlmsghdr *nlh, void *data)
 	struct nlattr *info[TIPC_NLA_MAX + 1] = {};
 	struct nlattr *attrs[TIPC_NLA_MON_MAX + 1] = {};
 
-	mnl_attr_parse(nlh, sizeof(*genl), parse_attrs, info);
+	mnl_attr_parse(nlh, sizeof(*genl), parse_attrs, ATTR_TB(info));
 	if (!info[TIPC_NLA_MON])
 		return MNL_CB_ERROR;
 
-	mnl_attr_parse_nested(info[TIPC_NLA_MON], parse_attrs, attrs);
+	mnl_attr_parse_nested(info[TIPC_NLA_MON], parse_attrs, ATTR_TB(attrs));
 
 	open_json_object(NULL);
 	print_string(PRINT_ANY, "bearer", "\nbearer %s\n",
@@ -944,12 +944,12 @@ static int link_mon_peer_list_cb(const struct nlmsghdr *nlh, void *data)
 	char status[16];
 	char monitored[16];
 
-	mnl_attr_parse(nlh, sizeof(*genl), parse_attrs, info);
+	mnl_attr_parse(nlh, sizeof(*genl), parse_attrs, ATTR_TB(info));
 	if (!info[TIPC_NLA_MON_PEER])
 		return MNL_CB_ERROR;
 
 	open_json_object(NULL);
-	mnl_attr_parse_nested(info[TIPC_NLA_MON_PEER], parse_attrs, attrs);
+	mnl_attr_parse_nested(info[TIPC_NLA_MON_PEER], parse_attrs, ATTR_TB(attrs));
 
 	(attrs[TIPC_NLA_MON_PEER_LOCAL] || attrs[TIPC_NLA_MON_PEER_HEAD]) ?
 		strcpy(monitored, "direct") :
@@ -1028,11 +1028,11 @@ static int link_mon_list_cb(const struct nlmsghdr *nlh, void *data)
 	const char title[] =
 	  "node          status monitored generation applied_node_status [non_applied_node:status]";
 
-	mnl_attr_parse(nlh, sizeof(*genl), parse_attrs, info);
+	mnl_attr_parse(nlh, sizeof(*genl), parse_attrs, ATTR_TB(info));
 	if (!info[TIPC_NLA_MON])
 		return MNL_CB_ERROR;
 
-	mnl_attr_parse_nested(info[TIPC_NLA_MON], parse_attrs, attrs);
+	mnl_attr_parse_nested(info[TIPC_NLA_MON], parse_attrs, ATTR_TB(attrs));
 
 	bname = mnl_attr_get_str(attrs[TIPC_NLA_MON_BEARER_NAME]);
 
@@ -1152,11 +1152,11 @@ static int link_mon_get_cb(const struct nlmsghdr *nlh, void *data)
 	struct nlattr *info[TIPC_NLA_MAX + 1] = {};
 	struct nlattr *attrs[TIPC_NLA_MON_MAX + 1] = {};
 
-	mnl_attr_parse(nlh, sizeof(*genl), parse_attrs, info);
+	mnl_attr_parse(nlh, sizeof(*genl), parse_attrs, ATTR_TB(info));
 	if (!info[TIPC_NLA_MON])
 		return MNL_CB_ERROR;
 
-	mnl_attr_parse_nested(info[TIPC_NLA_MON], parse_attrs, attrs);
+	mnl_attr_parse_nested(info[TIPC_NLA_MON], parse_attrs, ATTR_TB(attrs));
 	if (!attrs[TIPC_NLA_MON_ACTIVATION_THRESHOLD])
 		return MNL_CB_ERROR;
 

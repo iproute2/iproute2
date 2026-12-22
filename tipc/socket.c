@@ -26,11 +26,11 @@ static int publ_list_cb(const struct nlmsghdr *nlh, void *data)
 	struct nlattr *info[TIPC_NLA_MAX + 1] = {};
 	struct nlattr *attrs[TIPC_NLA_SOCK_MAX + 1] = {};
 
-	mnl_attr_parse(nlh, sizeof(*genl), parse_attrs, info);
+	mnl_attr_parse(nlh, sizeof(*genl), parse_attrs, ATTR_TB(info));
 	if (!info[TIPC_NLA_PUBL])
 		return MNL_CB_ERROR;
 
-	mnl_attr_parse_nested(info[TIPC_NLA_PUBL], parse_attrs, attrs);
+	mnl_attr_parse_nested(info[TIPC_NLA_PUBL], parse_attrs, ATTR_TB(attrs));
 
 	printf("  bound to {%u,%u,%u}\n",
 	       mnl_attr_get_u32(attrs[TIPC_NLA_PUBL_TYPE]),
@@ -75,11 +75,11 @@ static int sock_list_cb(const struct nlmsghdr *nlh, void *data)
 	struct nlattr *info[TIPC_NLA_MAX + 1] = {};
 	struct nlattr *attrs[TIPC_NLA_SOCK_MAX + 1] = {};
 
-	mnl_attr_parse(nlh, sizeof(*genl), parse_attrs, info);
+	mnl_attr_parse(nlh, sizeof(*genl), parse_attrs, ATTR_TB(info));
 	if (!info[TIPC_NLA_SOCK])
 		return MNL_CB_ERROR;
 
-	mnl_attr_parse_nested(info[TIPC_NLA_SOCK], parse_attrs, attrs);
+	mnl_attr_parse_nested(info[TIPC_NLA_SOCK], parse_attrs, ATTR_TB(attrs));
 	if (!attrs[TIPC_NLA_SOCK_REF])
 		return MNL_CB_ERROR;
 
@@ -89,7 +89,7 @@ static int sock_list_cb(const struct nlmsghdr *nlh, void *data)
 		uint32_t node;
 		struct nlattr *con[TIPC_NLA_CON_MAX + 1] = {};
 
-		mnl_attr_parse_nested(attrs[TIPC_NLA_SOCK_CON], parse_attrs, con);
+		mnl_attr_parse_nested(attrs[TIPC_NLA_SOCK_CON], parse_attrs, ATTR_TB(con));
 		node = mnl_attr_get_u32(con[TIPC_NLA_CON_NODE]);
 
 		printf("  connected to %x:%u", node,

@@ -83,10 +83,10 @@ static int get_netid_cb(const struct nlmsghdr *nlh, void *data)
 	struct nlattr *attrs[TIPC_NLA_NET_MAX + 1] = {};
 	int *netid = (int*)data;
 
-	mnl_attr_parse(nlh, sizeof(*genl), parse_attrs, info);
+	mnl_attr_parse(nlh, sizeof(*genl), parse_attrs, ATTR_TB(info));
 	if (!info[TIPC_NLA_NET])
 		return MNL_CB_ERROR;
-	mnl_attr_parse_nested(info[TIPC_NLA_NET], parse_attrs, attrs);
+	mnl_attr_parse_nested(info[TIPC_NLA_NET], parse_attrs, ATTR_TB(attrs));
 	if (!attrs[TIPC_NLA_NET_ID])
 		return MNL_CB_ERROR;
 	*netid = mnl_attr_get_u32(attrs[TIPC_NLA_NET_ID]);
@@ -752,7 +752,7 @@ static int bearer_dump_udp_cb(const struct nlmsghdr *nlh, void *data)
 	struct genlmsghdr *genl = mnl_nlmsg_get_payload(nlh);
 	struct nlattr *info[TIPC_NLA_UDP_MAX + 1] = {};
 
-	mnl_attr_parse(nlh, sizeof(*genl), parse_attrs, info);
+	mnl_attr_parse(nlh, sizeof(*genl), parse_attrs, ATTR_TB(info));
 
 	if (!info[TIPC_NLA_UDP_REMOTE])
 		return MNL_CB_ERROR;
@@ -790,15 +790,15 @@ static int bearer_get_udp_cb(const struct nlmsghdr *nlh, void *data)
 	struct nlattr *attrs[TIPC_NLA_BEARER_MAX + 1] = {};
 	struct nlattr *opts[TIPC_NLA_UDP_MAX + 1] = {};
 
-	mnl_attr_parse(nlh, sizeof(*genl), parse_attrs, info);
+	mnl_attr_parse(nlh, sizeof(*genl), parse_attrs, ATTR_TB(info));
 	if (!info[TIPC_NLA_BEARER])
 		return MNL_CB_ERROR;
 
-	mnl_attr_parse_nested(info[TIPC_NLA_BEARER], parse_attrs, attrs);
+	mnl_attr_parse_nested(info[TIPC_NLA_BEARER], parse_attrs, ATTR_TB(attrs));
 	if (!attrs[TIPC_NLA_BEARER_UDP_OPTS])
 		return MNL_CB_ERROR;
 
-	mnl_attr_parse_nested(attrs[TIPC_NLA_BEARER_UDP_OPTS], parse_attrs, opts);
+	mnl_attr_parse_nested(attrs[TIPC_NLA_BEARER_UDP_OPTS], parse_attrs, ATTR_TB(opts));
 	if (!opts[TIPC_NLA_UDP_LOCAL])
 		return MNL_CB_ERROR;
 
@@ -887,15 +887,15 @@ static int bearer_get_cb(const struct nlmsghdr *nlh, void *data)
 	struct nlattr *attrs[TIPC_NLA_BEARER_MAX + 1] = {};
 	struct nlattr *props[TIPC_NLA_PROP_MAX + 1] = {};
 
-	mnl_attr_parse(nlh, sizeof(*genl), parse_attrs, info);
+	mnl_attr_parse(nlh, sizeof(*genl), parse_attrs, ATTR_TB(info));
 	if (!info[TIPC_NLA_BEARER])
 		return MNL_CB_ERROR;
 
-	mnl_attr_parse_nested(info[TIPC_NLA_BEARER], parse_attrs, attrs);
+	mnl_attr_parse_nested(info[TIPC_NLA_BEARER], parse_attrs, ATTR_TB(attrs));
 	if (!attrs[TIPC_NLA_BEARER_PROP])
 		return MNL_CB_ERROR;
 
-	mnl_attr_parse_nested(attrs[TIPC_NLA_BEARER_PROP], parse_attrs, props);
+	mnl_attr_parse_nested(attrs[TIPC_NLA_BEARER_PROP], parse_attrs, ATTR_TB(props));
 	if (!props[*prop])
 		return MNL_CB_ERROR;
 
@@ -1069,13 +1069,13 @@ static int bearer_list_cb(const struct nlmsghdr *nlh, void *data)
 	struct nlattr *info[TIPC_NLA_MAX + 1] = {};
 	struct nlattr *attrs[TIPC_NLA_BEARER_MAX + 1] = {};
 
-	mnl_attr_parse(nlh, sizeof(*genl), parse_attrs, info);
+	mnl_attr_parse(nlh, sizeof(*genl), parse_attrs, ATTR_TB(info));
 	if (!info[TIPC_NLA_BEARER]) {
 		fprintf(stderr, "No bearer in netlink response\n");
 		return MNL_CB_ERROR;
 	}
 
-	mnl_attr_parse_nested(info[TIPC_NLA_BEARER], parse_attrs, attrs);
+	mnl_attr_parse_nested(info[TIPC_NLA_BEARER], parse_attrs, ATTR_TB(attrs));
 	if (!attrs[TIPC_NLA_BEARER_NAME]) {
 		fprintf(stderr, "Bearer name missing in netlink response\n");
 		return MNL_CB_ERROR;
