@@ -1,1 +1,1 @@
-static const char version[] = "7.3.0";
+static const char version[] = "7.4.0";
